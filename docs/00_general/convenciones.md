@@ -1,0 +1,80 @@
+# Convenciones del proyecto
+
+## 1. Convencion de estructura
+
+Estoy trabajando con esta separacion:
+
+- `config` para valores globales
+- `clients` para comunicacion externa
+- `services` para reglas y transformacion
+- `use_case` para flujos ejecutables
+- `utils` para helpers y utilidades transversales
+- `tests` para pruebas unitarias
+
+La idea es que el menu no resuelva logica de negocio y que los casos de uso no hagan llamadas HTTP directas si ya existe un servicio que lo pueda encapsular.
+
+## 2. Convencion de casos de uso
+
+Cada archivo dentro de `src/use_case` debe exponer una funcion:
+
+```python
+main()
+```
+
+Con eso `src/main.py` puede importar y ejecutar cualquier caso de uso desde el menu sin conocer detalles internos.
+
+## 3. Convencion de nombres
+
+Estoy siguiendo esta forma:
+
+- `uc_01_*`, `uc_02_*`, etc. para casos de uso
+- `*_service.py` para servicios
+- `*_client.py` para cliente de infraestructura
+- `test_*.py` para archivos de prueba
+
+No es una norma universal, pero aqui me sirve para ubicar rapido que hace cada archivo.
+
+## 4. Convencion de salida en consola
+
+Cuando un caso de uso ya esta implementado, intento que use `print_use_case_result(...)` para mantener un formato parecido:
+
+```text
+=== Titulo ===
+Estado: OK o ERROR
+Mensaje: ...
+Campo: valor
+```
+
+Eso reduce la salida improvisada y hace mas facil probarla.
+
+## 5. Convencion de errores
+
+No quiero que `use_case` conozca errores crudos de `requests`, asi que prefiero mapearlos a excepciones propias como:
+
+- `PokeApiTimeoutError`
+- `PokeApiClientError`
+- `PokemonValidationError`
+- `PokemonNotFoundError`
+- `ApiInspectionValidationError`
+
+## 6. Convencion de documentacion
+
+La documentacion en `docs/` la estoy escribiendo como bitacora tecnica:
+
+- que hice
+- que descubri
+- que limite sigue abierta
+- que siguiente paso veo natural
+
+No quiero escribir documentos como si el proyecto ya estuviera terminado cuando no es asi.
+
+## 7. Convencion de pruebas
+
+Intento cubrir primero:
+
+- comportamiento esperado
+- errores esperados
+- transformaciones de datos
+- puntos donde se podria romper el flujo entre capas
+
+Por ahora estoy usando `unittest`, mocks y pruebas pequenas en lugar de una suite de integracion grande.
