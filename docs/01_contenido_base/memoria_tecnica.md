@@ -49,6 +49,7 @@ La seleccion de casos de uso se resuelve con un diccionario llamado `MENU_OPTION
 - la clave representa la opcion escrita por el usuario
 - el primer valor de la tupla es la etiqueta visible
 - el segundo valor de la tupla es el path del modulo a importar
+- el tercer valor indica si el flujo ya esta disponible o sigue pendiente
 
 Ejemplo:
 
@@ -57,6 +58,8 @@ Ejemplo:
 ```
 
 Esta decision permite que cada caso de uso se ejecute desde el menu sin que `main.py` tenga que conocer su implementacion interna.
+
+Tambien ajuste el menu para que los casos de uso no implementados no se vean como si ya estuvieran listos. Ahora `UC 03` a `UC 06` siguen visibles, pero marcados con `[pendiente]`, y si se eligen el programa responde eso en vez de ejecutarlos sin contexto.
 
 En esta vuelta deje de modificar `sys.path` desde el propio archivo. Prefiero ejecutar el proyecto asi:
 
@@ -241,6 +244,7 @@ La convencion actual quedo asi:
 - cada caso de uso debe exponer `main()`
 - `main.py` solo orquesta y despacha
 - el proyecto se ejecuta como modulo y no tocando `sys.path` a mano
+- los casos de uso no implementados se marcan como pendientes desde el menu
 - el acceso a la API no se hace directo desde el menu
 - los casos de uso delegan en `services`
 - las estructuras compartidas ya empiezan a salir de `dict` sueltos
@@ -265,7 +269,6 @@ La base actual funciona, pero todavia tiene varias piezas pendientes:
 - incorporar pruebas de integracion contra la API real
 - exportacion de resultados
 - posibles reintentos o logging
-- ajustar el menu para ocultar o marcar mejor los casos de uso todavia pendientes
 
 Varias de las deudas base ya quedaron parcialmente atendidas, especialmente servicios, validacion inicial, estandarizacion de salida y pruebas unitarias.
 

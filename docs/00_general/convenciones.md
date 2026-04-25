@@ -48,6 +48,8 @@ Campo: valor
 
 Eso reduce la salida improvisada y hace mas facil probarla.
 
+Cuando un caso de uso sigue sin implementarse, prefiero que el menu lo marque como pendiente antes de dejarlo verse igual que uno ya operativo.
+
 ## 5. Convencion de errores
 
 No quiero que `use_case` conozca errores crudos de `requests`, asi que prefiero mapearlos a excepciones propias como:

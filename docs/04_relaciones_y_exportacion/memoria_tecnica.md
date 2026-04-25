@@ -96,7 +96,7 @@ Aunque `species_service.py` y `evolution_service.py` ya existen como archivos, t
 
 La exportacion, en cambio, ya empezo a materializarse a traves de reportes de inspeccion. No es aun la exportacion final de resumen Pokemon, pero ya deja una base reutilizable.
 
-Tambien deje pendiente el ajuste visual del menu principal. Por ahora sigo prefiriendo que la documentacion diga claro que `UC 03` a `UC 06` siguen siendo placeholders antes que maquillarlo desde el menu.
+El ajuste del menu principal ya quedo hecho en una vuelta posterior. Por ahora `UC 03` a `UC 06` siguen visibles porque me sirve tener el mapa completo del laboratorio, pero ya aparecen marcados como pendientes y no se comportan como si estuvieran terminados.
 
 ## 7. Siguientes pasos naturales
 

@@ -36,4 +36,3 @@ Me di cuenta de que me convenia primero tener una herramienta para explorar resp
 - aterrizar `evolution_service.py`
 - definir `UC 05` y `UC 06`
 - decidir formato final de exportacion si quiero algo mas que logs tecnicos
-- ajustar el menu para que represente mejor que `UC 03` a `UC 06` siguen pendientes

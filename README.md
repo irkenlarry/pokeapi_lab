@@ -4,7 +4,7 @@ Proyecto de laboratorio en Python para consumir y explorar la PokeAPI desde cons
 
 La idea de este repo fue ir construyendo casos de uso pequenos, con una separacion simple entre cliente HTTP, servicios, casos de uso, utilidades y pruebas. No es una app final; lo estoy usando como espacio de practica para organizar llamadas a una API externa sin meter toda la logica en un solo archivo.
 
-En esta vuelta deje mas estable la forma de ejecutar el proyecto y empece a tipar mejor los contratos entre capas. El ajuste del menu para esconder o marcar mejor los casos de uso pendientes lo dejo para la siguiente pasada.
+En esta vuelta deje mas estable la forma de ejecutar el proyecto, empece a tipar mejor los contratos entre capas y ajuste el menu para marcar los casos de uso que siguen pendientes.
 
 ## Que hace hoy
 
@@ -72,10 +72,10 @@ El menu actual muestra estas opciones:
 
 1. Probar conexion con PokeAPI
 2. Obtener detalle de un Pokemon
-3. Listar pagina de Pokemon
-4. Validar datos faltantes
-5. Exportar resumen de Pokemon
-6. Construir plan de cambios
+3. Listar pagina de Pokemon [pendiente]
+4. Validar datos faltantes [pendiente]
+5. Exportar resumen de Pokemon [pendiente]
+6. Construir plan de cambios [pendiente]
 7. Inspeccionar campos de un endpoint
 0. Finalizar
 
@@ -94,7 +94,7 @@ python -m unittest discover -s tests -v
 - Los errores no esperados ya no se silencian desde `main.py`; si aparece un bug real, prefiero verlo y corregirlo.
 - La carpeta `data/output` se usa para reportes generados.
 - `species_service.py` y `evolution_service.py` existen, pero todavia no tienen logica.
-- El menu todavia muestra `UC 03` a `UC 06` aunque siguen pendientes. Ese ajuste sigue abierto a proposito.
+- El menu sigue mostrando `UC 03` a `UC 06`, pero ahora los marca como pendientes y no intenta ejecutarlos como si ya estuvieran listos.
 
 ## En que me enfoque
 
@@ -105,5 +105,6 @@ Lo que mas quise cuidar en esta vuelta fue:
 - hacer mas estable la ejecucion usando `python -m src.main`
 - dar una salida comun en consola
 - empezar a reemplazar `dict` sueltos por contratos tipados compartidos
+- hacer que el menu represente mejor que `UC 03` a `UC 06` siguen abiertos
 - probar lo importante con unit tests
 - dejar documentado el avance real y no una arquitectura idealizada
