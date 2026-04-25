@@ -1,6 +1,5 @@
-from typing import Any
-
 from src.clients.pokeapi_client import get
+from src.models.contracts import ApiFieldInspectionReport
 from src.utils.exceptions import (
     ApiInspectionNotFoundError,
     ApiInspectionServiceError,
@@ -8,7 +7,7 @@ from src.utils.exceptions import (
 )
 
 
-def inspect_endpoint_fields(endpoint: str) -> dict[str, Any]:
+def inspect_endpoint_fields(endpoint: str) -> ApiFieldInspectionReport:
     normalized_endpoint = endpoint.strip().lstrip("/")
     if not normalized_endpoint:
         raise ApiInspectionValidationError("Debes ingresar un endpoint para inspeccionar.")

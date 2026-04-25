@@ -2,9 +2,9 @@
 
 ## 1. Descripcion general
 
-`pokeapi_lab` es un proyecto en Python orientado a consumir la PokeAPI mediante casos de uso separados. La implementacion actual ya no es solo una base vacia: ya tiene un punto de entrada funcional, un cliente HTTP reutilizable, una capa de servicios inicial, manejo de errores propio y pruebas unitarias.
+`pokeapi_lab` es un proyecto en Python orientado a consumir la PokeAPI mediante casos de uso separados. La implementacion actual ya no es solo una base vacia: ya tiene un punto de entrada funcional, un cliente HTTP reutilizable, una capa de servicios inicial, contratos tipados compartidos, manejo de errores propio y pruebas unitarias.
 
-El proyecto esta pensado para ejecutarse desde consola y, por ahora, el punto de entrada principal es `src/main.py`.
+El proyecto esta pensado para ejecutarse desde consola y, por ahora, el punto de entrada principal es `src.main`, ejecutado como modulo.
 
 ## 2. Estructura actual del codigo
 
@@ -15,6 +15,9 @@ La organizacion actual del proyecto, tomando como base `src` y carpetas relacion
 
 - `src/clients`
   Contiene clientes de infraestructura para comunicarse con servicios externos.
+
+- `src/models`
+  Contiene contratos tipados compartidos entre capas.
 
 - `src/use_case`
   Contiene los flujos o acciones de negocio que el usuario puede ejecutar.
@@ -34,7 +37,6 @@ El archivo `src/main.py` funciona como menu principal del proyecto.
 
 Responsabilidades actuales:
 
-- asegurar que la raiz del proyecto este disponible para imports `src.*`
 - definir las opciones disponibles del menu
 - mostrar opciones al usuario
 - leer la seleccion desde consola
@@ -55,6 +57,14 @@ Ejemplo:
 ```
 
 Esta decision permite que cada caso de uso se ejecute desde el menu sin que `main.py` tenga que conocer su implementacion interna.
+
+En esta vuelta deje de modificar `sys.path` desde el propio archivo. Prefiero ejecutar el proyecto asi:
+
+```bash
+python -m src.main
+```
+
+Con eso el arranque queda menos atado a un truco manual y mas a una forma estable de ejecucion.
 
 ## 4. Configuracion
 
@@ -105,7 +115,7 @@ Responsabilidades actuales del servicio:
 - interpretar estados HTTP relevantes
 - transformar el JSON crudo a un diccionario mas pequeno y util para consola
 
-La estructura de salida que manejo por ahora es:
+La estructura de salida que manejo por ahora ya esta tipada en `src/models/contracts.py` y la represento asi:
 
 ```python
 {
@@ -181,7 +191,16 @@ La idea actual es:
 - el servicio decide que hacer con entradas invalidas y estados HTTP relevantes
 - el caso de uso captura errores esperados y muestra salida entendible en consola
 
-## 10. Formato comun de salida
+## 10. Contratos compartidos
+
+En `src/models/contracts.py` deje por ahora dos contratos base:
+
+- `PokemonDetail`
+- `ApiFieldInspectionReport`
+
+No resuelven todo, pero ya me evitan repetir claves de diccionario sin una referencia comun entre servicio, caso de uso y exportacion.
+
+## 11. Formato comun de salida
 
 En `src/utils/helpers.py` deje una funcion compartida:
 
@@ -198,7 +217,7 @@ Con eso `uc_01` y `uc_02` ya muestran resultados con una estructura parecida:
 
 Esto me sirve para no improvisar mensajes distintos en cada flujo.
 
-## 11. Pruebas unitarias
+## 12. Pruebas unitarias
 
 Ya existe una base de pruebas en `tests/`:
 
@@ -215,14 +234,16 @@ Actualmente cubren:
 
 Esta parte es importante porque ya no dependo solo de probar manualmente desde consola.
 
-## 12. Decision de diseno actual
+## 13. Decision de diseno actual
 
 La convencion actual quedo asi:
 
 - cada caso de uso debe exponer `main()`
 - `main.py` solo orquesta y despacha
+- el proyecto se ejecuta como modulo y no tocando `sys.path` a mano
 - el acceso a la API no se hace directo desde el menu
 - los casos de uso delegan en `services`
+- las estructuras compartidas ya empiezan a salir de `dict` sueltos
 - el cliente HTTP queda separado en `clients`
 - los errores del proyecto ya tienen nombres propios
 
@@ -233,21 +254,22 @@ Esta decision tiene varias ventajas:
 - facilita que cada modulo crezca sin romper el entrypoint general
 - hace mas facil probar por capas
 
-## 13. Deuda tecnica actual
+## 14. Deuda tecnica actual
 
 La base actual funciona, pero todavia tiene varias piezas pendientes:
 
 - implementar `uc_03`, `uc_04`, `uc_05` y `uc_06`
 - ampliar la capa de servicios
-- definir si seguire con `dict` o creare modelos mas formales
+- ampliar el uso de contratos tipados en otros flujos
 - agregar pruebas mas completas del menu principal
 - incorporar pruebas de integracion contra la API real
 - exportacion de resultados
 - posibles reintentos o logging
+- ajustar el menu para ocultar o marcar mejor los casos de uso todavia pendientes
 
 Varias de las deudas base ya quedaron parcialmente atendidas, especialmente servicios, validacion inicial, estandarizacion de salida y pruebas unitarias.
 
-## 14. Conclusion
+## 15. Conclusion
 
 El estado actual del proyecto ya puede considerarse una base funcional mas seria que la inicial. Ya existe:
 
@@ -255,6 +277,7 @@ El estado actual del proyecto ya puede considerarse una base funcional mas seria
 - una convencion clara para ejecutar casos de uso
 - un cliente HTTP reutilizable
 - una capa de servicios inicial
+- contratos tipados base entre capas
 - dos casos de uso funcionales
 - manejo de errores propio
 - pruebas unitarias base

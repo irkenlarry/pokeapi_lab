@@ -1,6 +1,7 @@
 from typing import Any
 
 from src.clients.pokeapi_client import get
+from src.models.contracts import PokemonDetail
 from src.utils.exceptions import (
     PokemonNotFoundError,
     PokemonServiceError,
@@ -8,12 +9,12 @@ from src.utils.exceptions import (
 )
 
 
-def test_connection() -> dict[str, Any]:
+def test_connection() -> PokemonDetail:
     # Uso Pikachu como muestra fija para validar que la API responde.
     return get_pokemon_detail("pikachu")
 
 
-def get_pokemon_detail(name_or_id: str) -> dict[str, Any]:
+def get_pokemon_detail(name_or_id: str) -> PokemonDetail:
     normalized_value = name_or_id.strip().lower()
     if not normalized_value:
         raise PokemonValidationError("Debes ingresar un nombre o ID de Pokemon.")
@@ -33,7 +34,7 @@ def get_pokemon_detail(name_or_id: str) -> dict[str, Any]:
     return _build_pokemon_detail(response.json())
 
 
-def _build_pokemon_detail(data: dict[str, Any]) -> dict[str, Any]:
+def _build_pokemon_detail(data: dict[str, Any]) -> PokemonDetail:
     pokemon_types = [item["type"]["name"] for item in data.get("types", [])]
 
     return {

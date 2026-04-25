@@ -6,6 +6,7 @@ Estoy trabajando con esta separacion:
 
 - `config` para valores globales
 - `clients` para comunicacion externa
+- `models` para contratos tipados compartidos
 - `services` para reglas y transformacion
 - `use_case` para flujos ejecutables
 - `utils` para helpers y utilidades transversales
@@ -68,7 +69,28 @@ La documentacion en `docs/` la estoy escribiendo como bitacora tecnica:
 
 No quiero escribir documentos como si el proyecto ya estuviera terminado cuando no es asi.
 
-## 7. Convencion de pruebas
+## 7. Convencion de contratos
+
+Mientras el proyecto fue chico me alcance con `dict`, pero ya empece a mover algunos datos a contratos tipados compartidos cuando cruzan varias capas.
+
+Por ahora eso ya aparece en `src/models/contracts.py` con ejemplos como:
+
+- `PokemonDetail`
+- `ApiFieldInspectionReport`
+
+La idea es no repetir claves a mano en servicio, caso de uso y exportacion todo el tiempo.
+
+## 8. Convencion de ejecucion
+
+Para ejecutar el proyecto prefiero:
+
+```bash
+python -m src.main
+```
+
+Con eso ya no necesito tocar `sys.path` a mano dentro del codigo para que funcionen los imports.
+
+## 9. Convencion de pruebas
 
 Intento cubrir primero:
 

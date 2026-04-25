@@ -1,8 +1,8 @@
 from datetime import datetime
 from pathlib import Path
 import re
-from typing import Any
 
+from src.models.contracts import ApiFieldInspectionReport
 
 OUTPUT_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "output"
 
@@ -23,7 +23,7 @@ def save_text_report(
 
 
 def export_api_field_report(
-    report: dict[str, Any],
+    report: ApiFieldInspectionReport,
     output_dir: Path | None = None,
 ) -> Path:
     content = _build_api_field_report_content(report)
@@ -31,7 +31,7 @@ def export_api_field_report(
     return save_text_report(file_name_prefix, content, output_dir=output_dir)
 
 
-def _build_api_field_report_content(report: dict[str, Any]) -> str:
+def _build_api_field_report_content(report: ApiFieldInspectionReport) -> str:
     lines = [
         "PokeAPI field inspection report",
         f"Endpoint: {report['endpoint']}",

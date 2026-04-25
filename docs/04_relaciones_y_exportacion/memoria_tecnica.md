@@ -56,7 +56,7 @@ Responsabilidades actuales:
 
 ## 4. Estructura del reporte
 
-El servicio devuelve un `dict` con esta forma:
+El servicio devuelve una estructura tipada compartida con esta forma:
 
 ```python
 {
@@ -68,6 +68,8 @@ El servicio devuelve un `dict` con esta forma:
     "other_fields": [...],
 }
 ```
+
+Ese contrato ahora vive en `src/models/contracts.py` como `ApiFieldInspectionReport`. La idea es la misma que en la lectura Pokemon: dejar de pasar `dict` sin una referencia comun entre servicio, caso de uso y exportacion.
 
 Luego `file_export.py` transforma eso en un texto plano parecido a:
 
@@ -93,6 +95,8 @@ La idea fue separar este caso del flujo Pokemon clasico y no reciclar errores co
 Aunque `species_service.py` y `evolution_service.py` ya existen como archivos, todavia no tienen implementacion. Eso significa que la parte de relaciones sigue abierta.
 
 La exportacion, en cambio, ya empezo a materializarse a traves de reportes de inspeccion. No es aun la exportacion final de resumen Pokemon, pero ya deja una base reutilizable.
+
+Tambien deje pendiente el ajuste visual del menu principal. Por ahora sigo prefiriendo que la documentacion diga claro que `UC 03` a `UC 06` siguen siendo placeholders antes que maquillarlo desde el menu.
 
 ## 7. Siguientes pasos naturales
 

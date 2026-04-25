@@ -50,12 +50,12 @@ Responsabilidades actuales:
 La funcion principal es:
 
 ```python
-get_pokemon_detail(name_or_id: str) -> dict[str, Any]
+get_pokemon_detail(name_or_id: str) -> PokemonDetail
 ```
 
 ## 4. Transformacion aplicada
 
-Del JSON original de PokeAPI estoy armando un diccionario mas chico con esta forma:
+Del JSON original de PokeAPI estoy armando una estructura mas chica con esta forma:
 
 ```python
 {
@@ -68,6 +68,8 @@ Del JSON original de PokeAPI estoy armando un diccionario mas chico con esta for
 ```
 
 En `types` hago una lista de nombres a partir de la estructura anidada de la API.
+
+En esta vuelta ya deje ese contrato compartido en `src/models/contracts.py` bajo el nombre `PokemonDetail`. No cambia el comportamiento, pero si me da una referencia unica para servicio y caso de uso.
 
 ## 5. Relacion con `uc_01`
 
@@ -97,7 +99,7 @@ Con eso los dos casos de uso ya siguen la misma idea de arquitectura.
 
 ## 7. Deuda tecnica abierta
 
-- devolver `dict` sigue siendo practico pero poco estricto
+- `PokemonDetail` ya ordena mejor este flujo, pero todavia faltaria hacer lo mismo en otros casos
 - no hay cache ni reintentos
 - no hay una capa de entrada separada para consola
 - si mañana quiero otra salida, por ejemplo JSON o archivo, todavia tendria que adaptarla

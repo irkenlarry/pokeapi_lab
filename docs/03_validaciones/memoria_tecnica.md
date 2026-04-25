@@ -58,6 +58,8 @@ Con eso el caso de uso solo decide:
 
 No necesita saber si el error vino de timeout, validacion o estado HTTP raro, aunque el mensaje si conserva ese contexto.
 
+Arriba de eso, en `src/main.py`, deje de capturar `Exception` generica. Si aparece un error no esperado prefiero que reviente visible en desarrollo en lugar de taparlo con un mensaje demasiado amable.
+
 ## 5. Beneficio tecnico
 
 Esta separacion me deja varias ventajas:
@@ -66,6 +68,7 @@ Esta separacion me deja varias ventajas:
 - centralizar decisiones sobre estados HTTP
 - facilitar pruebas unitarias
 - tener mensajes mas controlados
+- no esconder bugs reales desde el menu principal
 
 ## 6. Punto pendiente
 

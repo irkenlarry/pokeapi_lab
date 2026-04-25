@@ -1,12 +1,4 @@
 from importlib import import_module
-from pathlib import Path
-import sys
-
-
-# Esto mete la raiz del proyecto en los imports para poder usar "src.*" sin pelearme con rutas.
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
 
 
 # Menu central: lo que escriba el usuario apunta a un caso de uso.
@@ -39,12 +31,9 @@ def run_use_case(module_path: str) -> None:
         print("El caso de uso seleccionado no expone una funcion main().")
         return
 
-    try:
-        print()
-        # Si encontro main(), lo ejecuto.
-        use_case_main()
-    except Exception as exc:
-        print(f"Ocurrio un error al ejecutar el caso de uso: {exc}")
+    print()
+    # Si encontro main(), lo ejecuto.
+    use_case_main()
 
 
 def main() -> None:
